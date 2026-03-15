@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; text-align: center; padding: 20px; }
+        .card { background: white; border-radius: 15px; padding: 20px; margin: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        button { background: #0088cc; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+        .price { color: #0088cc; font-weight: bold; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <h2>Top Stars Shop</h2>
+
+    <div class="card">
+        <h3>100 Stars</h3>
+        <p class="price">21 000 so'm</p>
+        <button onclick="buy('stars', 21000)">Sotib olish</button>
+    </div>
+
+    <div class="card">
+        <h3>3 Oylik Premium</h3>
+        <p class="price">160 000 so'm</p>
+        <button onclick="buy('premium', 160000)">Sotib olish</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Oynani to'liq ochish
+
+        function buy(type, amount) {
+            // Tanlangan ma'lumotni botga yuborish
+            tg.sendData(JSON.stringify({type: type, amount: amount}));
+            tg.close();
+        }
+    </script>
+</body>
+</html>
